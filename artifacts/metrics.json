@@ -1,0 +1,32 @@
+{
+  "n_plays": 48942,
+  "n_tracks": 668,
+  "skip_rate": 0.0531,
+  "train_period": [
+    "2025-12-22 16:05:13",
+    "2026-10-16 17:18:16"
+  ],
+  "test_period": [
+    "2026-10-16 17:21:07",
+    "2026-12-23 15:39:24"
+  ],
+  "test_skip_rate": 0.1029,
+  "holdout": {
+    "baseline (average skip rate)": {
+      "auc": 0.5,
+      "log_loss": 0.3668,
+      "brier": 0.0962
+    },
+    "logistic regression": {
+      "auc": 0.8591,
+      "log_loss": 0.2507,
+      "brier": 0.0751
+    },
+    "gradient boosting": {
+      "auc": 0.8696,
+      "log_loss": 0.2441,
+      "brier": 0.0737
+    }
+  },
+  "pseudo_r2": 0.261
+}
