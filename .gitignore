@@ -1,4 +1,4 @@
-# Personal listening data: never commit
+# Local export and database (the published copy lives in data/published/)
 data/raw/
 data/*.db
 *.zip

@@ -5,7 +5,7 @@ Handles both export types:
   * Extended streaming history: Streaming_History_Audio_*.json
 
 Usage:
-    python -m pipeline.ingest                 # reads data/raw, falls back to data/sample
+    python -m pipeline.ingest                 # data/raw, else data/published, else data/sample
     python -m pipeline.ingest --raw some/dir --db data/spotify.db
 """
 
@@ -135,13 +135,18 @@ def main() -> None:
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
     args = parser.parse_args()
 
-    raw = args.raw
-    if raw is None:
-        raw = ROOT / "data" / "raw"
-        if not glob.glob(str(raw / "*.json")):
-            print("data/raw is empty: using the synthetic sample in data/sample")
-            raw = ROOT / "data" / "sample"
+    raw = args.raw or find_source()
+    print(f"Reading {raw.relative_to(ROOT) if raw.is_relative_to(ROOT) else raw}")
     build_db(read_raw(raw), args.db)
+
+
+def find_source() -> Path:
+    """Pick the input folder: your own export, then the published copy, then the sample."""
+    for name in ["raw", "published", "sample"]:
+        folder = ROOT / "data" / name
+        if glob.glob(str(folder / "*.json")):
+            return folder
+    raise FileNotFoundError("No streaming history JSON in data/raw, data/published or data/sample")
 
 
 if __name__ == "__main__":

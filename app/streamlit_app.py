@@ -36,13 +36,17 @@ st.set_page_config(page_title="What makes me skip a song?", page_icon="⏭️", 
 # Data
 # --------------------------------------------------------------------------
 def ensure_built() -> bool:
-    """Build the database and model on first run. Returns True if using sample data."""
-    using_sample = not DB.exists()
-    if using_sample:
-        ingest.build_db(ingest.read_raw(ROOT / "data" / "sample"), DB)
-    if using_sample or not (ART / "skip_model.pickle").exists():
+    """Build the database and model on first run (e.g. on Streamlit Cloud).
+
+    Returns True if the app is showing the synthetic sample data.
+    """
+    source = ingest.find_source()
+    if not DB.exists():
+        ingest.build_db(ingest.read_raw(source), DB)
         skip_model.main(DB)
-    return using_sample
+    elif not (ART / "skip_model.pickle").exists():
+        skip_model.main(DB)
+    return source.name == "sample"
 
 
 @st.cache_data

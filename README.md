@@ -64,13 +64,14 @@ make all            # build the database and fit the model
 make app            # open the app
 ```
 
-With no files in `data/raw/`, everything runs on synthetic sample data. To use
-your own history, request your data from Spotify (Account → Privacy settings),
+My own listening history is published in `data/published/`, so the app shows
+my real results out of the box. Synthetic data in `data/sample/` is also
+included (`make sample` regenerates it). To analyse your own history instead, request your data from Spotify (Account → Privacy settings),
 unzip the `StreamingHistory_music_*.json` or `Streaming_History_Audio_*.json`
 files into `data/raw/`, and run `make all`. Set `LOCAL_TZ` (for example
 `LOCAL_TZ=America/New_York make all`) if you're not on Pacific time.
 
-Raw listening data and the database are git-ignored and never committed.
+Files in `data/raw/` and the built database are git-ignored.
 
 ## Tech
 
