@@ -1,5 +1,9 @@
 # What makes me skip a song?
 
+**[▶ Open the live app](https://spotifylisteningdataproject-f4wjguusbu8bpcbfpwtte7.streamlit.app/)**
+
+![Skip rate by hour of day and by weekday](docs/images/when-i-skip.jpg)
+
 An analysis of my own Spotify listening history: about **49,000 plays** over a
 year, loaded into a **SQLite** database, with features built in **SQL**, explained
 with a **logistic regression** and explored in an interactive **Streamlit** app.
@@ -28,6 +32,8 @@ Holding everything else fixed (odds ratios, 95% CIs clustered by song):
   the time against 5% overall. With streaks and time of day accounted for, the
   effect of a first listen alone isn't significant.
 - **My skip rate roughly doubled in the last two months** (10% vs 5%).
+
+![Odds ratios from the logistic regression](docs/images/what-drives-skips.jpg)
 
 Tested on the newest 20% of plays, which the model never saw, it ranks skips
 with **AUC 0.86**, against 0.87 for a gradient-boosted tree. The simple,
