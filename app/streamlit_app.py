@@ -163,6 +163,8 @@ with tab_drivers:
         hovertemplate="%{y}<br>odds ratio %{x:.2f}<extra></extra>",
     ))
     fig.add_vline(x=1, line_dash="dash", line_color="#999")
+    ticks = [0.25, 0.33, 0.5, 0.67, 1, 1.5, 2, 3, 4]
+    fig.update_xaxes(tickvals=ticks, ticktext=[f"{t:g}×" for t in ticks])
     fig.update_layout(xaxis_type="log", xaxis_title="Odds ratio (log scale)", height=480,
                       margin=dict(l=10, r=10, t=10, b=10))
     st.plotly_chart(fig, use_container_width=True)
